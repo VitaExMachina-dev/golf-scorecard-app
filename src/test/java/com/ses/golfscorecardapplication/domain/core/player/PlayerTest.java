@@ -27,8 +27,8 @@ public class PlayerTest {
         assertEquals(1, scorecards.size());
 
         Scorecard createdCard = scorecards.getFirst();
-        assertEquals(golfClub, createdCard.getGolfClub());
-        assertEquals(player, createdCard.getPlayer());
+        assertEquals(golfClub.getId(), createdCard.getGolfClubId());
+        assertEquals(player.getId(), createdCard.getPlayerId());
     }
 
     @Test void testGetLatestScorecard_ReturnsMostRecent() throws InterruptedException {

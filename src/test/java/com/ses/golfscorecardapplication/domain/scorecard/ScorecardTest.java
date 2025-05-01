@@ -67,8 +67,8 @@ public class ScorecardTest {
     }
 
     @Test
-    public void testTimeStamp_IsInitialisedOnCreation() {
-        LocalDateTime createdAt = scorecard.getTimestamp();
+    public void testCreatedAt_IsInitialisedOnCreation() {
+        LocalDateTime createdAt = scorecard.getCreatedAt();
         assertNotNull(createdAt);
     }
 }

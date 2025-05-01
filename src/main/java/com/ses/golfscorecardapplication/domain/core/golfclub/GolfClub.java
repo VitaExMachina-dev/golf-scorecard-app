@@ -8,6 +8,7 @@ import java.util.*;
 
 public class GolfClub {
 
+    private final UUID id;
     private String name;
     private final Map<Integer, Hole> golfCourse = new HashMap<>();
 
@@ -16,6 +17,7 @@ public class GolfClub {
             throw new IllegalArgumentException("Golf Club cannot be blank");
         }
         this.name = name;
+        id = UUID.randomUUID();
     }
 
     public record Hole(int holeNumber, int par, int distance, String description) {
@@ -41,6 +43,10 @@ public class GolfClub {
             throw new IllegalArgumentException("Club name cannot be blank");
         }
         this.name = newName;
+    }
+
+    public UUID getId() {
+        return this.id;
     }
 
     public void addHole(int number, int par, int distance, String description) {

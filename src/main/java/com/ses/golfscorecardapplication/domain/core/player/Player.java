@@ -3,14 +3,11 @@ package com.ses.golfscorecardapplication.domain.core.player;
 import com.ses.golfscorecardapplication.domain.core.golfclub.GolfClub;
 import com.ses.golfscorecardapplication.domain.scorecard.Scorecard;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.List;
+import java.util.*;
 
 public class Player {
 
-    private long id;
+    private final UUID id;
     private String firstName;
     private String lastName;
     private final List<Scorecard> scorecards = new ArrayList<>();
@@ -21,6 +18,7 @@ public class Player {
         }
         this.firstName = firstName;
         this.lastName = lastName;
+        this.id = UUID.randomUUID();
     }
 
     public String getFirstName() {
@@ -35,7 +33,7 @@ public class Player {
         return String.format("%s %s", firstName, lastName);
     }
 
-    public long getId() {
+    public UUID getId() {
         return id;
     }
 
@@ -58,7 +56,7 @@ public class Player {
     }
 
     public Scorecard getLatestScorecard() {
-        return scorecards.stream().max(Comparator.comparing(Scorecard::getTimestamp))
+        return scorecards.stream().max(Comparator.comparing(Scorecard::getCreatedAt))
                 .orElse(null);
     }
 }

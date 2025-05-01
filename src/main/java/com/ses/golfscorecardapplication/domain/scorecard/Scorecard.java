@@ -6,14 +6,16 @@ import com.ses.golfscorecardapplication.domain.core.player.Player;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class Scorecard {
 
-    private final Player player;
-    private final GolfClub golfClub;
+    private final UUID id;
+    private final UUID playerId;
+    private final UUID golfClubId;
     private final List<HoleResult> scores = new ArrayList<>(18);
     private boolean finalised = false;
-    private final LocalDateTime timestamp;
+    private final LocalDateTime createdAt;
 
     public Scorecard(Player player, GolfClub golfClub) {
 
@@ -21,9 +23,10 @@ public class Scorecard {
             throw new IllegalArgumentException("Player and Golf Club cannot be null");
         }
 
-        this.player = player;
-        this.golfClub = golfClub;
-        this.timestamp = LocalDateTime.now();
+        this.id = UUID.randomUUID();
+        this.playerId = player.getId();
+        this.golfClubId = golfClub.getId();
+        this.createdAt = LocalDateTime.now();
 
         for (GolfClub.Hole hole : golfClub.getGolfCourse()) {
             scores.add(new HoleResult(hole));
@@ -64,16 +67,20 @@ public class Scorecard {
         return scores.stream().mapToInt(s -> s.getStrokes() - s.getPar()).sum();
     }
 
-    public LocalDateTime getTimestamp() {
-        return timestamp;
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
-    public Player getPlayer() {
-        return player;
+    public UUID getId() {
+        return this.id;
     }
 
-    public GolfClub getGolfClub() {
-        return golfClub;
+    public UUID getPlayerId() {
+        return playerId;
+    }
+
+    public UUID getGolfClubId() {
+        return golfClubId;
     }
 
     public List<HoleResult> getScores() {
