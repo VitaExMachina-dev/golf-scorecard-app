@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.mock;
 
 public class ScorecardTest {
 
@@ -16,7 +17,7 @@ public class ScorecardTest {
     @BeforeEach
     public void setup() {
         Player player = new Player("Mr.", "Robot");
-        GolfClub golfClub = new GolfClub("OU Members Club");
+        GolfClub golfClub = new GolfClub("OU Members Club", mock(ScorecardFactory.class));
         golfClub.addHole(1, 4, 340, "Stuff");
         golfClub.addHole(2, 5, 400, "And");
         golfClub.addHole(3, 3, 170, "Things");

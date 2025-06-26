@@ -5,7 +5,7 @@ import com.ses.golfscorecardapplication.domain.core.player.Player;
 
 public class ScorecardFactory {
 
-    public static Scorecard createScorecard(Player player, GolfClub golfClub) {
+    public Scorecard createScorecard(Player player, GolfClub golfClub) {
         if (player == null || golfClub == null) {
             throw new IllegalArgumentException("Player and GolfClub must not be null");
         }

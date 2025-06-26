@@ -2,6 +2,9 @@ package com.ses.golfscorecardapplication.domain.scorecard;
 
 import com.ses.golfscorecardapplication.domain.core.golfclub.GolfClub;
 import com.ses.golfscorecardapplication.domain.core.player.Player;
+import com.ses.golfscorecardapplication.web.golfclub.dto.HoleDTO;
+import com.ses.golfscorecardapplication.web.scorecard.dto.ScorecardDTO;
+import com.ses.golfscorecardapplication.web.scorecard.mapper.ScorecardMapper;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -28,7 +31,7 @@ public class Scorecard {
         this.golfClubId = golfClub.getId();
         this.createdAt = LocalDateTime.now();
 
-        for (GolfClub.Hole hole : golfClub.getGolfCourse()) {
+        for (HoleDTO hole : golfClub.getGolfCourse()) {
             scores.add(new HoleResult(hole));
         }
     }
@@ -85,5 +88,13 @@ public class Scorecard {
 
     public List<HoleResult> getScores() {
         return scores;
+    }
+
+    public boolean isComplete() {
+        return scores.stream().allMatch(HoleResult::hasScore);
+    }
+
+    public ScorecardDTO toDTO() {
+        return ScorecardMapper.toDTO(this);
     }
 }
