@@ -2,15 +2,21 @@ package com.ses.golfscorecardapplication.domain.scorecard;
 
 import com.ses.golfscorecardapplication.domain.core.golfclub.HoleInterface;
 import com.ses.golfscorecardapplication.web.golfclub.dto.HoleDTO;
+import jakarta.persistence.Embeddable;
 
+@Embeddable
 public class HoleResult implements HoleInterface {
 
-    private final int holeNumber;
-    private final int par;
-    private final int distance;
-    private final String holeDescription;
+    private int holeNumber;
+    private int par;
+    private int distance;
+    private String holeDescription;
     private int strokes;
     private String comment;
+
+    protected HoleResult() {
+
+    }
 
     public HoleResult(HoleDTO hole) {
         this.holeNumber = hole.number();

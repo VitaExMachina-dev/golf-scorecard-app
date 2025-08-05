@@ -28,8 +28,18 @@ public class LookUpService {
                 new RuntimeException("Player not Found"));
     }
 
+    public Player findByUsername(String username) {
+        return playerRepo.findByUsername(username).orElseThrow(() ->
+                new RuntimeException("Player not Found"));
+    }
+
     public GolfClub findByGolfClubId(UUID golfClubId) {
         return clubRepo.findById(golfClubId).orElseThrow(() ->
+                new RuntimeException("Golf Club not Found"));
+    }
+
+    public GolfClub findByGolfClubName(String name) {
+        return clubRepo.findByName(name).orElseThrow(() ->
                 new RuntimeException("Golf Club not Found"));
     }
 

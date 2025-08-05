@@ -15,13 +15,13 @@ public class PlayerTest {
 
     @Test
     public void testCreatePlayer_SetsNameCorrectly() {
-        Player player = new Player("John", "Smith");
+        Player player = new Player("JSmith","John", "Smith");
         assertEquals("John Smith", player.getFullName());
     }
 
     @Test
     public void testRequestScorecard_StoresCorrectly() {
-        Player player = new Player("Edward", "O'Sullivan");
+        Player player = new Player("Grandad", "Edward", "O'Sullivan");
         ScorecardFactory factory = mock(ScorecardFactory.class);
         GolfClub golfClub = new GolfClub("Putting Green", factory);
         Scorecard scorecard = new Scorecard(player, golfClub);
@@ -38,27 +38,20 @@ public class PlayerTest {
     }
 
     @Test void testGetLatestScorecard_ReturnsMostRecent() throws InterruptedException {
-        Player player = new Player("Alfred", "The Great");
-        ScorecardFactory factory = mock(ScorecardFactory.class);
+        Player player = new Player("King", "Alfred", "The Great");
+        ScorecardFactory factory = new ScorecardFactory();
         GolfClub golfClub = new GolfClub("Flushing Meadows", factory);
-
-        Scorecard card1 = new Scorecard(player, golfClub);
-        Scorecard card2 = new Scorecard(player, golfClub);
-
-        when(factory.createScorecard(player, golfClub))
-                .thenReturn(card1)
-                .thenReturn(card2);
 
         Scorecard result1 = player.requestScorecard(golfClub);
         Thread.sleep(10);
         Scorecard result2 = player.requestScorecard(golfClub);
 
-        assertEquals(result2, player.getLatestScorecard());
+        assertEquals(result2.getId(), player.getLatestScorecard().getId());
     }
 
     @Test
     public void testGetScorecards_ReturnsUnmodifiableList() {
-        Player player = new Player("Paddy", "Atkins");
+        Player player = new Player("T-Rex", "Paddy", "Atkins");
         ScorecardFactory factory = mock(ScorecardFactory.class);
         GolfClub golfClub = new GolfClub("Albatross Park", factory);
         Scorecard scorecard = new Scorecard(player, golfClub);

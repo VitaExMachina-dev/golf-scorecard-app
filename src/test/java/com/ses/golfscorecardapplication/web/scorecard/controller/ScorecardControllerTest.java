@@ -12,11 +12,12 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(ScorecardController.class)
@@ -55,7 +56,7 @@ public class ScorecardControllerTest {
                 .contentType("application/json")
                 .content(objectMapper.writeValueAsString(requestDTO)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id").value(scorecardId.toString()))
+                .andExpect(jsonPath("$.scorecardId").value(scorecardId.toString()))
                 .andExpect(jsonPath("$.playerId").value(playerId.toString()))
                 .andExpect(jsonPath("$.golfClubId").value(golfClubId.toString()))
                 .andExpect(jsonPath("$.createdAt").exists());
@@ -72,6 +73,18 @@ public class ScorecardControllerTest {
                 .andExpect(status().isOk());
 
         verify(scorecardService).addScore(scorecardId, 5, 4, "Birdie");
+    }
+
+    @Test
+    void getScorecard_returnScorecardDTO() throws Exception {
+        UUID scorecardId = UUID.randomUUID();
+        ScorecardDTO dto = new ScorecardDTO(scorecardId, UUID.randomUUID(), UUID.randomUUID(), LocalDateTime.now());
+
+        when(scorecardService.getScorecard(scorecardId)).thenReturn(dto);
+
+        mockMvc.perform(get("/api/scorecards/" + scorecardId))
+                .andExpect(status().isOk())
+                .andExpect((jsonPath("$.scorecardId").value(scorecardId.toString())));
     }
 
     @Test
@@ -94,5 +107,47 @@ public class ScorecardControllerTest {
         mockMvc.perform(post("/api/scorecards/" + scorecardId + "/submit"))
                 .andExpect(status().isForbidden())
                 .andExpect(content().string("scorecard is already finalised"));
+    }
+
+    @Test
+    void deleteScorecard_whenNotFinalised_returnsNoContent() throws Exception {
+        UUID scorecardId = UUID.randomUUID();
+
+        mockMvc.perform(delete("/api/scorecards/" + scorecardId))
+                .andExpect(status().isNoContent());
+
+        verify(scorecardService).deleteScorecard(scorecardId);
+    }
+
+    @Test
+    void deleteScorecard_whenFinalised_returnsForbidden() throws Exception {
+        UUID scorecardId = UUID.randomUUID();
+
+        doThrow(new IllegalStateException("Cannot delete a submitted scorecard"))
+                .when(scorecardService).deleteScorecard(scorecardId);
+
+        mockMvc.perform(delete("/api/scorecards/" + scorecardId))
+                .andExpect(status().isForbidden())
+                .andExpect(content().string("Cannot delete a submitted scorecard"));
+    }
+
+    @Test
+    void getAllScorecardsForPlayer_returnsListOfScorecards() throws Exception {
+        UUID playerId = UUID.randomUUID();
+        UUID golfClubId = UUID.randomUUID();
+        UUID scorecardId = UUID.randomUUID();
+        LocalDateTime createdAt = LocalDateTime.now();
+
+        List<ScorecardDTO> mockScorecards = List.of(
+                new ScorecardDTO(scorecardId, playerId, golfClubId, createdAt)
+        );
+
+        when(scorecardService.getAllScorecardsForPlayer(playerId)).thenReturn(mockScorecards);
+
+        mockMvc.perform(get("/api/scorecards/player/{playerId}", playerId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].scorecardId").value(scorecardId.toString()))
+                .andExpect(jsonPath("$[0].playerId").value(playerId.toString()))
+                .andExpect(jsonPath("$[0].golfClubId").value(golfClubId.toString()));
     }
 }

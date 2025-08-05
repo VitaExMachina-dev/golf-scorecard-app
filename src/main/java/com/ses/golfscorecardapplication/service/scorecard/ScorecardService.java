@@ -3,12 +3,14 @@ package com.ses.golfscorecardapplication.service.scorecard;
 import com.ses.golfscorecardapplication.domain.core.golfclub.GolfClub;
 import com.ses.golfscorecardapplication.domain.core.player.Player;
 import com.ses.golfscorecardapplication.domain.scorecard.Scorecard;
+import com.ses.golfscorecardapplication.domain.scorecard.ScorecardFactory;
 import com.ses.golfscorecardapplication.repository.ScorecardRepository;
 import com.ses.golfscorecardapplication.service.shared.LookUpService;
 import com.ses.golfscorecardapplication.web.scorecard.dto.ScorecardDTO;
 import com.ses.golfscorecardapplication.web.scorecard.mapper.ScorecardMapper;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -16,18 +18,21 @@ public class ScorecardService {
 
     private final LookUpService lookUpService;
     private final ScorecardRepository scorecardRepo;
+    private final ScorecardFactory factory;
 
     public ScorecardService(LookUpService lookUpService,
-                            ScorecardRepository scorecardRepo) {
+                            ScorecardRepository scorecardRepo,
+                            ScorecardFactory factory) {
         this.lookUpService = lookUpService;
         this.scorecardRepo = scorecardRepo;
+        this.factory = factory;
     }
 
     public ScorecardDTO requestScorecard(UUID playerId, UUID golfClubId) {
         Player player = lookUpService.findByPlayerId(playerId);
         GolfClub golfClub = lookUpService.findByGolfClubId(golfClubId);
 
-        Scorecard scorecard = player.requestScorecard(golfClub);
+        Scorecard scorecard = factory.createScorecard(player, golfClub);
 
         return ScorecardMapper.toDTO(scorecard);
     }
@@ -35,6 +40,13 @@ public class ScorecardService {
     public ScorecardDTO getScorecard(UUID scorecardId) {
         Scorecard scorecard = lookUpService.findScorecardById(scorecardId);
         return ScorecardMapper.toDTO(scorecard);
+    }
+
+    public List<ScorecardDTO> getAllScorecardsForPlayer(UUID playerId) {
+        Player player = lookUpService.findByPlayerId(playerId);
+        return player.getScorecards().stream()
+                .map(ScorecardMapper::toDTO)
+                .toList();
     }
 
     public void submitScorecard(UUID scorecardId) {

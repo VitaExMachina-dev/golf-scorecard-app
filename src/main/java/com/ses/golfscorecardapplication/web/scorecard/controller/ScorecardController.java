@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -44,6 +45,20 @@ public class ScorecardController {
     public ResponseEntity<ScorecardDTO> getScorecard(@PathVariable("scorecardId") UUID scorecardId) {
         ScorecardDTO dto = scorecardService.getScorecard(scorecardId);
         return ResponseEntity.ok(dto);
+    }
+
+    @DeleteMapping("/{scorecardId}")
+    public ResponseEntity<Void> deleteScorecard(@PathVariable("scorecardId") UUID scorecardId) {
+        scorecardService.deleteScorecard(scorecardId);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/player/{playerId}")
+    public ResponseEntity<List<ScorecardDTO>> getAllScorecardsForPlayer(
+            @PathVariable("playerId") UUID playerId
+    ) {
+        List<ScorecardDTO> scorecards = scorecardService.getAllScorecardsForPlayer(playerId);
+        return ResponseEntity.ok(scorecards);
     }
 
     @ExceptionHandler(IllegalStateException.class)

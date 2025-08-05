@@ -2,7 +2,9 @@ package com.ses.golfscorecardapplication.domain.scorecard;
 
 import com.ses.golfscorecardapplication.domain.core.golfclub.GolfClub;
 import com.ses.golfscorecardapplication.domain.core.player.Player;
+import org.springframework.stereotype.Component;
 
+@Component
 public class ScorecardFactory {
 
     public Scorecard createScorecard(Player player, GolfClub golfClub) {

@@ -5,16 +5,29 @@ import com.ses.golfscorecardapplication.domain.scorecard.Scorecard;
 import com.ses.golfscorecardapplication.domain.scorecard.ScorecardFactory;
 import com.ses.golfscorecardapplication.web.golfclub.dto.HoleDTO;
 import com.ses.golfscorecardapplication.web.golfclub.mapper.HoleMapper;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Transient;
 
 import java.util.*;
 
+@Entity
 public class GolfClub {
 
+    @Id
     private final UUID id;
     private String name;
+    @Transient
     private final Map<Integer, Hole> golfCourse = new HashMap<>();
+    @Transient
     private final ScorecardFactory factory;
 
+    @Deprecated
+    public GolfClub() {
+        this.id = UUID.randomUUID();
+        this.name = null;
+        this.factory = null;
+    }
     public GolfClub(String name, ScorecardFactory scorecardFactory) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Golf Club cannot be blank");

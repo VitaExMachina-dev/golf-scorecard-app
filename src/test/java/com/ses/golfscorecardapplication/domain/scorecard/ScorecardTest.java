@@ -16,7 +16,7 @@ public class ScorecardTest {
 
     @BeforeEach
     public void setup() {
-        Player player = new Player("Mr.", "Robot");
+        Player player = new Player("iRobot", "Mr.", "Robot");
         GolfClub golfClub = new GolfClub("OU Members Club", mock(ScorecardFactory.class));
         golfClub.addHole(1, 4, 340, "Stuff");
         golfClub.addHole(2, 5, 400, "And");
